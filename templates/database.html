@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+
+{% block title %}База данных - Расчёт лунных затмений{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold mb-3">
+                <i class="bi bi-database-fill text-info"></i> База данных затмений
+            </h1>
+            <p class="lead text-muted">
+                Полный каталог лунных затмений из древнерусских летописей
+            </p>
+        </div>
+    </div>
+
+    <!-- Статистика -->
+    {% if stats %}
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm text-center">
+                <div class="card-body">
+                    <i class="bi bi-moon-stars display-4 text-primary"></i>
+                    <h3 class="mt-2">{{ stats.total_eclipses }}</h3>
+                    <p class="text-muted mb-0">Всего затмений</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm text-center">
+                <div class="card-body">
+                    <i class="bi bi-calendar-range display-4 text-success"></i>
+                    <h3 class="mt-2">
+                        {% if stats.year_range.min and stats.year_range.max %}
+                        {{ stats.year_range.min }} - {{ stats.year_range.max }}
+                        {% else %}
+                        N/A
+                        {% endif %}
+                    </h3>
+                    <p class="text-muted mb-0">Период охвата</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm text-center">
+                <div class="card-body">
+                    <i class="bi bi-book display-4 text-warning"></i>
+                    <h3 class="mt-2">7+</h3>
+                    <p class="text-muted mb-0">Летописей</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Поиск и фильтры -->
+    <div class="row mb-4">
+        <div class="col-lg-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">
+                        <i class="bi bi-search"></i> Поиск и фильтрация
+                    </h5>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Поиск по году</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="searchYear" 
+                                       placeholder="Например: 1122">
+                                <button class="btn btn-primary" id="searchYearBtn">
+                                    <i class="bi bi-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Поиск по летописи</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="searchChronicle" 
+                                       placeholder="Например: Лаврентьевская">
+                                <button class="btn btn-primary" id="searchChronicleBtn">
+                                    <i class="bi bi-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">&nbsp;</label>
+                            <div class="d-grid">
+                                <button class="btn btn-secondary" id="resetBtn">
+                                    <i class="bi bi-arrow-clockwise"></i> Сбросить
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Таблица затмений -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-table"></i> Каталог затмений
+                        <span class="badge bg-light text-dark ms-2" id="recordsCount">
+                            {{ eclipses|length if eclipses else 0 }} записей
+                        </span>
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive" style="max-height: 600px; overflow-y: auto;">
+                        <table class="table table-hover table-sm">
+                            <thead class="table-light sticky-top">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Год летописи</th>
+                                    <th>Дата</th>
+                                    <th>Летопись</th>
+                                    <th>Тип</th>
+                                    <th>Расчётная дата</th>
+                                    <th>Цикл Сароса</th>
+                                    <th>Периодов</th>
+                                </tr>
+                            </thead>
+                            <tbody id="eclipsesTableBody">
+                                {% if eclipses %}
+                                    {% for eclipse in eclipses %}
+                                    <tr>
+                                        <td>{{ loop.index }}</td>
+                                        <td>{{ eclipse.year_chronicle or 'N/A' }}</td>
+                                        <td>
+                                            {% if eclipse.day_chronicle and eclipse.month_chronicle %}
+                                                {{ eclipse.day_chronicle }}.{{ eclipse.month_chronicle }}
+                                            {% else %}
+                                                N/A
+                                            {% endif %}
+                                        </td>
+                                        <td class="small">{{ eclipse.chronicle or 'N/A' }}</td>
+                                        <td>
+                                            {% if eclipse.eclipse_type %}
+                                                <span class="badge bg-secondary">{{ eclipse.eclipse_type }}</span>
+                                            {% else %}
+                                                N/A
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if eclipse.day_calculated and eclipse.month_calculated and eclipse.year_calculated %}
+                                                {{ eclipse.day_calculated }}.{{ eclipse.month_calculated }}.{{ eclipse.year_calculated }}
+                                            {% else %}
+                                                N/A
+                                            {% endif %}
+                                        </td>
+                                        <td class="small">{{ eclipse.saros_cycle or 'N/A' }}</td>
+                                        <td>
+                                            {% if eclipse.periods_count %}
+                                                <span class="badge bg-primary">{{ eclipse.periods_count }}</span>
+                                            {% else %}
+                                                N/A
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr>
+                                        <td colspan="8" class="text-center text-muted">
+                                            <i class="bi bi-inbox"></i> Данные отсутствуют
+                                        </td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+$(document).ready(function() {
+    const originalTableHTML = $('#eclipsesTableBody').html();
+    
+    // Поиск по году
+    $('#searchYearBtn').on('click', function() {
+        const year = $('#searchYear').val();
+        if (!year) return;
+        
+        searchDatabase('year', year);
+    });
+    
+    // Поиск по летописи
+    $('#searchChronicleBtn').on('click', function() {
+        const chronicle = $('#searchChronicle').val();
+        if (!chronicle) return;
+        
+        searchDatabase('chronicle', chronicle);
+    });
+    
+    // Сброс фильтров
+    $('#resetBtn').on('click', function() {
+        $('#searchYear').val('');
+        $('#searchChronicle').val('');
+        $('#eclipsesTableBody').html(originalTableHTML);
+        updateRecordsCount();
+    });
+    
+    function searchDatabase(type, query) {
+        $.ajax({
+            url: '/api/search',
+            method: 'GET',
+            data: { type: type, query: query },
+            success: function(response) {
+                if (response.success) {
+                    displaySearchResults(response.results);
+                }
+            },
+            error: function(xhr) {
+                alert('Ошибка поиска: ' + (xhr.responseJSON?.error || 'Неизвестная ошибка'));
+            }
+        });
+    }
+    
+    function displaySearchResults(results) {
+        const tbody = $('#eclipsesTableBody');
+        tbody.empty();
+        
+        if (results.length === 0) {
+            tbody.html(`
+                <tr>
+                    <td colspan="8" class="text-center text-muted">
+                        <i class="bi bi-search"></i> Ничего не найдено
+                    </td>
+                </tr>
+            `);
+            return;
+        }
+        
+        results.forEach((eclipse, index) => {
+            const row = `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${eclipse.year_chronicle || 'N/A'}</td>
+                    <td>${eclipse.day_chronicle && eclipse.month_chronicle ? 
+                        `${eclipse.day_chronicle}.${eclipse.month_chronicle}` : 'N/A'}</td>
+                    <td class="small">${eclipse.chronicle || 'N/A'}</td>
+                    <td>${eclipse.eclipse_type ? 
+                        `<span class="badge bg-secondary">${eclipse.eclipse_type}</span>` : 'N/A'}</td>
+                    <td>${eclipse.day_calculated && eclipse.month_calculated && eclipse.year_calculated ? 
+                        `${eclipse.day_calculated}.${eclipse.month_calculated}.${eclipse.year_calculated}` : 'N/A'}</td>
+                    <td class="small">${eclipse.saros_cycle || 'N/A'}</td>
+                    <td>${eclipse.periods_count ? 
+                        `<span class="badge bg-primary">${eclipse.periods_count}</span>` : 'N/A'}</td>
+                </tr>
+            `;
+            tbody.append(row);
+        });
+        
+        updateRecordsCount(results.length);
+    }
+    
+    function updateRecordsCount(count) {
+        if (count === undefined) {
+            count = $('#eclipsesTableBody tr').length;
+        }
+        $('#recordsCount').text(`${count} записей`);
+    }
+});
+</script>
+{% endblock %}
+

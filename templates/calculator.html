@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+
+{% block title %}Калькулятор затмений - Расчёт лунных затмений{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold mb-3">
+                <i class="bi bi-calculator-fill text-primary"></i> Калькулятор затмений
+            </h1>
+            <p class="lead text-muted">
+                Рассчитайте даты повторения лунных затмений через период экселигмоса
+            </p>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Форма ввода -->
+        <div class="col-lg-5 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-input-cursor"></i> Исходные данные</h5>
+                </div>
+                <div class="card-body">
+                    <form id="calculatorForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Дата исходного затмения</label>
+                            <div class="row g-2">
+                                <div class="col-4">
+                                    <input type="number" class="form-control" id="inputDay" 
+                                           placeholder="День" min="1" max="31" value="24" required>
+                                    <small class="text-muted">День</small>
+                                </div>
+                                <div class="col-4">
+                                    <input type="number" class="form-control" id="inputMonth" 
+                                           placeholder="Месяц" min="1" max="12" value="3" required>
+                                    <small class="text-muted">Месяц</small>
+                                </div>
+                                <div class="col-4">
+                                    <input type="number" class="form-control" id="inputYear" 
+                                           placeholder="Год" min="1000" max="2000" value="1122" required>
+                                    <small class="text-muted">Год</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Период поиска</label>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <input type="number" class="form-control" id="startYear" 
+                                           placeholder="Начало" min="1900" max="2100" value="1980" required>
+                                    <small class="text-muted">От года</small>
+                                </div>
+                                <div class="col-6">
+                                    <input type="number" class="form-control" id="endYear" 
+                                           placeholder="Конец" min="1900" max="2100" value="2030" required>
+                                    <small class="text-muted">До года</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="applyCorrection" checked>
+                                <label class="form-check-label" for="applyCorrection">
+                                    Применить коррекцию календаря (+36 дней)
+                                </label>
+                            </div>
+                            <small class="text-muted">
+                                Для перевода тропических лет в григорианский календарь
+                            </small>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-play-fill"></i> Рассчитать
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Информационная панель -->
+            <div class="card shadow-sm mt-3">
+                <div class="card-body">
+                    <h6 class="card-title"><i class="bi bi-info-circle text-info"></i> Как это работает?</h6>
+                    <p class="card-text small mb-2">
+                        Калькулятор использует период экселигмоса (54 года и 33 дня) для расчёта дат повторения затмений.
+                    </p>
+                    <p class="card-text small mb-0">
+                        <strong>Пример:</strong> затмение 24 марта 1122 года повторяется через 16 периодов экселигмоса — 7 октября 1987 года.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Результаты -->
+        <div class="col-lg-7">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-list-check"></i> Результаты расчёта</h5>
+                </div>
+                <div class="card-body">
+                    <!-- Загрузка -->
+                    <div id="loadingSpinner" class="text-center py-5" style="display: none;">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Загрузка...</span>
+                        </div>
+                        <p class="mt-3 text-muted">Выполняется расчёт...</p>
+                    </div>
+
+                    <!-- Заглушка -->
+                    <div id="resultsPlaceholder" class="text-center py-5">
+                        <i class="bi bi-calculator display-1 text-muted"></i>
+                        <p class="mt-3 text-muted">Введите данные и нажмите "Рассчитать"</p>
+                    </div>
+
+                    <!-- Ошибка -->
+                    <div id="errorMessage" class="alert alert-danger" style="display: none;"></div>
+
+                    <!-- Результаты -->
+                    <div id="resultsContainer" style="display: none;">
+                        <div class="alert alert-success mb-3">
+                            <i class="bi bi-check-circle-fill"></i> 
+                            Найдено <strong id="resultsCount">0</strong> затмений
+                        </div>
+                        
+                        <div class="table-responsive" style="max-height: 500px; overflow-y: auto;">
+                            <table class="table table-hover table-sm">
+                                <thead class="table-light sticky-top">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Исходная дата</th>
+                                        <th>Дата повтора</th>
+                                        <th>Периодов</th>
+                                        <th>Разница лет</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="resultsTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="mt-3">
+                            <button class="btn btn-sm btn-outline-primary" id="exportBtn">
+                                <i class="bi bi-download"></i> Экспортировать результаты
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+$(document).ready(function() {
+    $('#calculatorForm').on('submit', function(e) {
+        e.preventDefault();
+        
+        // Получаем данные из формы
+        const data = {
+            day: parseInt($('#inputDay').val()),
+            month: parseInt($('#inputMonth').val()),
+            year: parseInt($('#inputYear').val()),
+            start_year: parseInt($('#startYear').val()),
+            end_year: parseInt($('#endYear').val()),
+            apply_correction: $('#applyCorrection').is(':checked')
+        };
+        
+        // Показываем спиннер
+        $('#resultsPlaceholder').hide();
+        $('#resultsContainer').hide();
+        $('#errorMessage').hide();
+        $('#loadingSpinner').show();
+        
+        // Отправляем запрос
+        $.ajax({
+            url: '/api/calculate',
+            method: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(data),
+            success: function(response) {
+                $('#loadingSpinner').hide();
+                
+                if (response.success && response.results.length > 0) {
+                    displayResults(response.results);
+                } else {
+                    $('#errorMessage').text('Затмений в указанном диапазоне не найдено.').show();
+                }
+            },
+            error: function(xhr) {
+                $('#loadingSpinner').hide();
+                const error = xhr.responseJSON?.error || 'Ошибка при выполнении расчёта';
+                $('#errorMessage').text(error).show();
+            }
+        });
+    });
+    
+    function displayResults(results) {
+        $('#resultsCount').text(results.length);
+        
+        const tbody = $('#resultsTableBody');
+        tbody.empty();
+        
+        results.forEach((result, index) => {
+            const row = `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${result.original_date}</td>
+                    <td><strong>${result.final_date}</strong></td>
+                    <td><span class="badge bg-primary">${result.periods_count}</span></td>
+                    <td>${result.years_difference} лет</td>
+                </tr>
+            `;
+            tbody.append(row);
+        });
+        
+        $('#resultsContainer').show();
+    }
+    
+    $('#exportBtn').on('click', function() {
+        const rows = [];
+        $('#resultsTableBody tr').each(function() {
+            const cols = $(this).find('td');
+            rows.push({
+                num: cols.eq(0).text(),
+                original: cols.eq(1).text(),
+                final: cols.eq(2).text(),
+                periods: cols.eq(3).text(),
+                years: cols.eq(4).text()
+            });
+        });
+        
+        const csv = 'data:text/csv;charset=utf-8,' + 
+            '№,Исходная дата,Дата повтора,Периодов,Разница лет\n' +
+            rows.map(r => `${r.num},${r.original},${r.final},${r.periods},${r.years}`).join('\n');
+        
+        const link = document.createElement('a');
+        link.setAttribute('href', encodeURI(csv));
+        link.setAttribute('download', 'eclipses_results.csv');
+        link.click();
+    });
+});
+</script>
+{% endblock %}
+

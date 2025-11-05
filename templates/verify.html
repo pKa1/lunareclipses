@@ -1,0 +1,248 @@
+{% extends "base.html" %}
+
+{% block title %}Проверка достоверности - Расчёт лунных затмений{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold mb-3">
+                <i class="bi bi-check-circle-fill text-success"></i> Проверка достоверности
+            </h1>
+            <p class="lead text-muted">
+                Проверьте достоверность дат затмений из древнерусских летописей
+            </p>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Форма проверки -->
+        <div class="col-lg-5 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-search"></i> Проверка даты</h5>
+                </div>
+                <div class="card-body">
+                    <form id="verifyForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Дата затмения из летописи</label>
+                            <div class="row g-2">
+                                <div class="col-4">
+                                    <input type="number" class="form-control" id="verifyDay" 
+                                           placeholder="День" min="1" max="31" required>
+                                    <small class="text-muted">День</small>
+                                </div>
+                                <div class="col-4">
+                                    <input type="number" class="form-control" id="verifyMonth" 
+                                           placeholder="Месяц" min="1" max="12" required>
+                                    <small class="text-muted">Месяц</small>
+                                </div>
+                                <div class="col-4">
+                                    <input type="number" class="form-control" id="verifyYear" 
+                                           placeholder="Год" min="1000" max="2000" required>
+                                    <small class="text-muted">Год</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-check2-circle"></i> Проверить
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Известные затмения -->
+            <div class="card shadow-sm mt-3">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="bi bi-bookmark-fill text-warning"></i> Известные затмения</h6>
+                </div>
+                <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+                    {% for eclipse in known_eclipses %}
+                    <div class="border-bottom pb-2 mb-2">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <strong>{{ eclipse.date }}</strong>
+                                <br>
+                                <small class="text-muted">{{ eclipse.chronicle }}</small>
+                            </div>
+                            <button class="btn btn-sm btn-outline-primary use-date-btn" 
+                                    data-date="{{ eclipse.date }}">
+                                Использовать
+                            </button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Результаты проверки -->
+        <div class="col-lg-7">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-clipboard-check"></i> Результаты проверки</h5>
+                </div>
+                <div class="card-body">
+                    <!-- Заглушка -->
+                    <div id="verifyPlaceholder" class="text-center py-5">
+                        <i class="bi bi-search display-1 text-muted"></i>
+                        <p class="mt-3 text-muted">Введите дату затмения для проверки</p>
+                    </div>
+
+                    <!-- Загрузка -->
+                    <div id="verifyLoading" class="text-center py-5" style="display: none;">
+                        <div class="spinner-border text-success" role="status">
+                            <span class="visually-hidden">Проверка...</span>
+                        </div>
+                        <p class="mt-3 text-muted">Проверка достоверности...</p>
+                    </div>
+
+                    <!-- Результат: Подтверждено -->
+                    <div id="verifySuccess" style="display: none;">
+                        <div class="alert alert-success">
+                            <h5 class="alert-heading">
+                                <i class="bi bi-check-circle-fill"></i> Дата подтверждена!
+                            </h5>
+                            <p class="mb-0">
+                                Затмение с указанной датой найдено в базе известных астрономических событий.
+                            </p>
+                        </div>
+
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h6 class="card-title">Информация о совпадении</h6>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>Дата из летописи:</strong></td>
+                                        <td id="verifyChronicleDate"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Исходное затмение:</strong></td>
+                                        <td id="verifyOriginalDate"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Современное повторение:</strong></td>
+                                        <td id="verifyModernDate"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Количество периодов:</strong></td>
+                                        <td id="verifyPeriods"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Погрешность:</strong></td>
+                                        <td id="verifyAccuracy"></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i>
+                            <strong>Вывод:</strong> Описание затмения в летописи является достоверным астрономическим наблюдением.
+                        </div>
+                    </div>
+
+                    <!-- Результат: Не подтверждено -->
+                    <div id="verifyFailed" style="display: none;">
+                        <div class="alert alert-warning">
+                            <h5 class="alert-heading">
+                                <i class="bi bi-exclamation-triangle-fill"></i> Дата не подтверждена
+                            </h5>
+                            <p class="mb-0">
+                                Затмение с указанной датой не найдено в базе известных астрономических событий.
+                            </p>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-body">
+                                <h6 class="card-title">Проверенная дата</h6>
+                                <p><strong id="verifyFailedDate"></strong></p>
+                                <p class="text-muted small mb-0" id="verifyFailedReason"></p>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-secondary mt-3">
+                            <i class="bi bi-lightbulb"></i>
+                            <strong>Рекомендация:</strong> Возможно, дата в летописи содержит ошибку, или используется другой календарь.
+                        </div>
+                    </div>
+
+                    <!-- Ошибка -->
+                    <div id="verifyError" class="alert alert-danger" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+$(document).ready(function() {
+    // Использовать известную дату
+    $('.use-date-btn').on('click', function() {
+        const dateStr = $(this).data('date');
+        const parts = dateStr.split('.');
+        
+        if (parts.length === 3) {
+            $('#verifyDay').val(parseInt(parts[0]));
+            $('#verifyMonth').val(parseInt(parts[1]));
+            $('#verifyYear').val(parseInt(parts[2]));
+        }
+    });
+    
+    // Отправка формы проверки
+    $('#verifyForm').on('submit', function(e) {
+        e.preventDefault();
+        
+        const data = {
+            day: parseInt($('#verifyDay').val()),
+            month: parseInt($('#verifyMonth').val()),
+            year: parseInt($('#verifyYear').val())
+        };
+        
+        // Скрываем все блоки
+        $('#verifyPlaceholder').hide();
+        $('#verifySuccess').hide();
+        $('#verifyFailed').hide();
+        $('#verifyError').hide();
+        $('#verifyLoading').show();
+        
+        // Отправляем запрос
+        $.ajax({
+            url: '/api/verify',
+            method: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(data),
+            success: function(response) {
+                $('#verifyLoading').hide();
+                
+                if (response.success && response.verified) {
+                    // Дата подтверждена
+                    $('#verifyChronicleDate').text(response.chronicle_date);
+                    $('#verifyOriginalDate').text(response.matched_eclipse.original_date);
+                    $('#verifyModernDate').text(response.matched_eclipse.final_date);
+                    $('#verifyPeriods').html(`<span class="badge bg-primary">${response.matched_eclipse.periods_count}</span>`);
+                    $('#verifyAccuracy').text(response.accuracy);
+                    $('#verifySuccess').show();
+                } else {
+                    // Дата не подтверждена
+                    $('#verifyFailedDate').text(response.chronicle_date);
+                    $('#verifyFailedReason').text(response.reason || 'Совпадений не найдено');
+                    $('#verifyFailed').show();
+                }
+            },
+            error: function(xhr) {
+                $('#verifyLoading').hide();
+                const error = xhr.responseJSON?.error || 'Ошибка при проверке';
+                $('#verifyError').text(error).show();
+            }
+        });
+    });
+});
+</script>
+{% endblock %}
+

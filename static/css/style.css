@@ -1,0 +1,1104 @@
+/* Основные стили для приложения "Экселигмос" */
+
+:root {
+    --primary-color: #22c55e;
+    --primary-dark: #16a34a;
+    --primary-light: #86efac;
+    --secondary-color: #6b7280;
+    --success-color: #22c55e;
+    --info-color: #3b82f6;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --dark-color: #1f2937;
+    --light-color: #f9fafb;
+    --off-white: #f5f5f4;
+    --white: #ffffff;
+    --border-color: #e5e7eb;
+}
+
+/* Основной стиль страницы */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f9fafb 0%, #f5f5f4 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding-top: 0;
+}
+
+/* Навигация */
+.navbar {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    background-color: var(--white) !important;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.navbar-dark {
+    background-color: var(--white) !important;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+    color: var(--dark-color) !important;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+    color: var(--primary-color) !important;
+}
+
+.nav-link {
+    transition: color 0.3s ease;
+    color: var(--dark-color) !important;
+}
+
+.nav-link:hover {
+    color: var(--primary-color) !important;
+}
+
+.nav-link.active {
+    color: var(--primary-color) !important;
+    font-weight: 600;
+}
+
+/* Контент */
+main {
+    min-height: calc(100vh - 200px);
+}
+
+/* Карточки */
+.card {
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: var(--white);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(34, 197, 94, 0.15);
+    border-color: var(--primary-color);
+}
+
+.hover-card {
+    cursor: pointer;
+}
+
+.card-header {
+    border-radius: 15px 15px 0 0 !important;
+    font-weight: 600;
+    background-color: var(--white);
+    border-bottom: 2px solid var(--border-color);
+}
+
+.card-header.bg-primary {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    border-bottom: none;
+}
+
+.card-header.bg-success {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    border-bottom: none;
+}
+
+.card-header.bg-info {
+    background-color: var(--info-color) !important;
+    color: white !important;
+    border-bottom: none;
+}
+
+.card-header.bg-warning {
+    background-color: var(--warning-color) !important;
+    color: white !important;
+    border-bottom: none;
+}
+
+.card-header.bg-dark {
+    background-color: var(--dark-color) !important;
+    color: white !important;
+    border-bottom: none;
+}
+
+/* Герой-секция */
+.hero-section {
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(34, 197, 94, 0.1);
+    border: 2px solid var(--border-color);
+}
+
+.hero-section h1 {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Иконки в карточках */
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+}
+
+.feature-icon.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+
+.feature-icon.bg-success {
+    background-color: var(--primary-color) !important;
+}
+
+.feature-icon.bg-info {
+    background-color: var(--info-color) !important;
+}
+
+.feature-icon.bg-warning {
+    background-color: var(--warning-color) !important;
+}
+
+/* Кнопки */
+.btn {
+    border-radius: 10px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 10px 20px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(34, 197, 94, 0.3);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.btn-success {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-success:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.btn-outline-success {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-success:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.btn-lg {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+}
+
+/* Формы */
+.form-control, .form-select {
+    border-radius: 10px;
+    border: 2px solid #e0e0e0;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+/* Таблицы */
+.table {
+    background: white;
+}
+
+.table thead {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(34, 197, 94, 0.08);
+}
+
+.table-sm td, .table-sm th {
+    padding: 0.5rem;
+}
+
+.table-light {
+    background-color: var(--off-white);
+}
+
+/* Бэйджи */
+.badge {
+    border-radius: 8px;
+    padding: 0.4em 0.8em;
+    font-weight: 500;
+}
+
+.badge.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+
+/* Алерты */
+.alert {
+    border-radius: 15px;
+    border: 2px solid;
+}
+
+.alert-success {
+    background-color: rgba(34, 197, 94, 0.1);
+    border-color: var(--primary-color);
+    color: var(--primary-dark);
+}
+
+.alert-danger {
+    background-color: rgba(239, 68, 68, 0.1);
+    border-color: var(--danger-color);
+    color: #991b1b;
+}
+
+.alert-warning {
+    background-color: rgba(245, 158, 11, 0.1);
+    border-color: var(--warning-color);
+    color: #92400e;
+}
+
+.alert-info {
+    background-color: rgba(59, 130, 246, 0.1);
+    border-color: var(--info-color);
+    color: #1e3a8a;
+}
+
+/* Спиннер загрузки */
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* Футер */
+footer {
+    margin-top: auto;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+    background-color: var(--white) !important;
+    border-top: 2px solid var(--primary-color);
+}
+
+footer.bg-dark {
+    background-color: var(--white) !important;
+    color: var(--dark-color) !important;
+}
+
+footer .text-light {
+    color: var(--dark-color) !important;
+}
+
+footer .text-muted {
+    color: var(--secondary-color) !important;
+}
+
+/* Sticky заголовки таблиц */
+.sticky-top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+/* Скроллбар */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--off-white);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+}
+
+/* Адаптивность для планшетов */
+@media (max-width: 992px) {
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    
+    .hero-section {
+        padding: 2rem 1.5rem !important;
+    }
+    
+    .card-body {
+        padding: 1.25rem;
+    }
+}
+
+/* Адаптивность для мобильных (средние экраны) */
+@media (max-width: 768px) {
+    /* Заголовки */
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+    
+    .display-5 {
+        font-size: 1.75rem;
+    }
+    
+    .display-3 {
+        font-size: 2.5rem;
+    }
+    
+    /* Иконки */
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+    
+    /* Карточки */
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .card-header h5 {
+        font-size: 1rem;
+    }
+    
+    /* Навигация */
+    .navbar-brand {
+        font-size: 1.25rem;
+    }
+    
+    .nav-link {
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+    }
+    
+    /* Кнопки */
+    .btn {
+        padding: 10px 16px;
+        font-size: 0.95rem;
+    }
+    
+    .btn-lg {
+        padding: 12px 24px;
+        font-size: 1rem;
+    }
+    
+    /* Формы */
+    .form-control, .form-select {
+        font-size: 16px; /* Предотвращает zoom на iOS */
+        padding: 12px;
+    }
+    
+    .form-label {
+        font-size: 0.95rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    /* Таблицы */
+    .table-responsive {
+        font-size: 0.875rem;
+        border-radius: 10px;
+    }
+    
+    .table th, .table td {
+        padding: 0.5rem;
+        white-space: nowrap;
+    }
+    
+    /* Скрыть некоторые колонки на мобильных */
+    .table .d-none-mobile {
+        display: none;
+    }
+    
+    /* Отступы */
+    .py-5 {
+        padding-top: 2rem !important;
+        padding-bottom: 2rem !important;
+    }
+    
+    .mb-5 {
+        margin-bottom: 2rem !important;
+    }
+    
+    /* Алерты */
+    .alert {
+        font-size: 0.9rem;
+        padding: 0.75rem;
+    }
+}
+
+/* Адаптивность для маленьких мобильных */
+@media (max-width: 576px) {
+    /* Заголовки */
+    .hero-section h1 {
+        font-size: 1.75rem;
+    }
+    
+    .display-5 {
+        font-size: 1.5rem;
+    }
+    
+    .display-3 {
+        font-size: 2rem;
+    }
+    
+    h1 {
+        font-size: 1.75rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    h3 {
+        font-size: 1.25rem;
+    }
+    
+    /* Контейнер */
+    .container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    
+    /* Герой-секция */
+    .hero-section {
+        padding: 1.5rem 1rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+    
+    /* Карточки */
+    .card {
+        margin-bottom: 1rem;
+    }
+    
+    .card-body {
+        padding: 0.875rem;
+    }
+    
+    .card-header {
+        padding: 0.75rem 1rem;
+    }
+    
+    .card-header h5 {
+        font-size: 0.95rem;
+    }
+    
+    /* Навигация */
+    .navbar {
+        padding: 0.5rem 1rem;
+    }
+    
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+    
+    .navbar-brand i {
+        font-size: 1rem;
+    }
+    
+    .nav-link {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.9rem;
+    }
+    
+    .navbar-toggler {
+        padding: 0.5rem;
+        font-size: 1rem;
+    }
+    
+    /* Кнопки */
+    .btn {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+    
+    .btn-lg {
+        padding: 10px 20px;
+        font-size: 0.95rem;
+    }
+    
+    .btn-sm {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+    
+    /* Группы кнопок */
+    .btn-group-vertical .btn,
+    .d-grid .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    /* Формы */
+    .form-control, .form-select {
+        font-size: 16px; /* iOS zoom prevention */
+        padding: 10px;
+        margin-bottom: 0.75rem;
+    }
+    
+    .input-group .form-control {
+        font-size: 16px;
+    }
+    
+    .form-label {
+        font-size: 0.9rem;
+    }
+    
+    /* Таблицы - карточный вид */
+    .table-responsive {
+        font-size: 0.8rem;
+        max-height: 400px;
+    }
+    
+    .table {
+        font-size: 0.8rem;
+    }
+    
+    .table th {
+        font-size: 0.75rem;
+        padding: 0.4rem;
+        position: sticky;
+        top: 0;
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+        z-index: 10;
+    }
+    
+    .table td {
+        padding: 0.4rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Бэйджи */
+    .badge {
+        font-size: 0.75rem;
+        padding: 0.3em 0.6em;
+    }
+    
+    /* Иконки */
+    .feature-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.25rem;
+    }
+    
+    .bi {
+        font-size: inherit;
+    }
+    
+    /* Отступы */
+    .py-5 {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+    }
+    
+    .py-4 {
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+    }
+    
+    .mb-5 {
+        margin-bottom: 1.5rem !important;
+    }
+    
+    .mb-4 {
+        margin-bottom: 1rem !important;
+    }
+    
+    .mt-5 {
+        margin-top: 1.5rem !important;
+    }
+    
+    /* Футер */
+    footer {
+        padding: 1.5rem 0 !important;
+        font-size: 0.85rem;
+    }
+    
+    footer p {
+        margin-bottom: 0.5rem;
+    }
+    
+    /* Алерты */
+    .alert {
+        font-size: 0.85rem;
+        padding: 0.6rem;
+    }
+    
+    .alert h5, .alert h6 {
+        font-size: 0.95rem;
+    }
+    
+    /* Аккордеон */
+    .accordion-button {
+        font-size: 0.9rem;
+        padding: 0.75rem 1rem;
+    }
+    
+    .accordion-body {
+        font-size: 0.85rem;
+        padding: 0.75rem;
+    }
+    
+    /* Модальные окна */
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+    
+    /* Спиннеры */
+    .spinner-border {
+        width: 2rem;
+        height: 2rem;
+    }
+    
+    /* Список */
+    ul, ol {
+        padding-left: 1.25rem;
+    }
+    
+    /* Изображения и медиа */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+/* Очень маленькие экраны */
+@media (max-width: 375px) {
+    .hero-section h1 {
+        font-size: 1.5rem;
+    }
+    
+    .display-5 {
+        font-size: 1.35rem;
+    }
+    
+    .btn {
+        font-size: 0.85rem;
+        padding: 8px 12px;
+    }
+    
+    .navbar-brand {
+        font-size: 1rem;
+    }
+    
+    .card-body {
+        padding: 0.75rem;
+    }
+    
+    .table {
+        font-size: 0.75rem;
+    }
+}
+
+/* Ландшафтная ориентация на мобильных */
+@media (max-width: 768px) and (orientation: landscape) {
+    .hero-section {
+        padding: 1.5rem !important;
+    }
+    
+    .py-5 {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+    }
+    
+    .navbar {
+        padding: 0.4rem 1rem;
+    }
+}
+
+/* Тёмные карточки с градиентом */
+.card-gradient-dark {
+    background: linear-gradient(135deg, var(--dark-color) 0%, #374151 100%);
+    color: white;
+}
+
+.card-gradient-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+}
+
+/* Дополнительные утилиты */
+.shadow-lg {
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15) !important;
+}
+
+.rounded-lg {
+    border-radius: 15px !important;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Tooltip стили */
+.tooltip-inner {
+    background-color: #2c3e50;
+    border-radius: 8px;
+}
+
+/* Успех/ошибка анимации */
+@keyframes successPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+    }
+}
+
+.success-pulse {
+    animation: successPulse 2s infinite;
+}
+
+/* Кастомные чекбоксы */
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* Индикатор прогресса */
+.progress {
+    border-radius: 10px;
+    height: 25px;
+    background-color: var(--off-white);
+}
+
+.progress-bar {
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+}
+
+/* Дополнительные стили для чистоты дизайна */
+.spinner-border {
+    color: var(--primary-color);
+}
+
+.spinner-border.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.spinner-border.text-success {
+    color: var(--primary-color) !important;
+}
+
+/* Фокус на элементах */
+input:focus, textarea:focus, select:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 0.2rem rgba(34, 197, 94, 0.25) !important;
+}
+
+/* Навигационные линки активные */
+.navbar-nav .nav-link.active {
+    position: relative;
+}
+
+.navbar-nav .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 3px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+/* Мобильные утилиты и улучшения */
+
+/* Увеличенная область тапа для мобильных */
+@media (hover: none) and (pointer: coarse) {
+    /* Тач-устройства */
+    .btn, .nav-link, a.card {
+        min-height: 44px; /* Apple HIG рекомендация */
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .form-control, .form-select {
+        min-height: 44px;
+    }
+    
+    /* Убираем hover эффекты на тач-устройствах */
+    .card:hover {
+        transform: none;
+    }
+    
+    .btn:hover {
+        transform: none;
+    }
+}
+
+/* Отключение выделения текста для интерактивных элементов */
+.btn, .nav-link, .navbar-brand, .accordion-button {
+    -webkit-tap-highlight-color: rgba(34, 197, 94, 0.2);
+    -webkit-touch-callout: none;
+    user-select: none;
+}
+
+/* Плавная прокрутка */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Скрытие элементов только на мобильных */
+@media (max-width: 768px) {
+    .d-mobile-none {
+        display: none !important;
+    }
+}
+
+/* Показывать только на мобильных */
+.d-mobile-only {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .d-mobile-only {
+        display: block !important;
+    }
+}
+
+/* Мобильная навигация */
+@media (max-width: 991px) {
+    .navbar-collapse {
+        background-color: var(--white);
+        padding: 1rem;
+        border-radius: 10px;
+        margin-top: 0.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar-nav {
+        gap: 0.5rem;
+    }
+    
+    .navbar-nav .nav-link {
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+    
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+        background-color: rgba(34, 197, 94, 0.1);
+    }
+    
+    .navbar-nav .nav-link.active::after {
+        display: none;
+    }
+}
+
+/* Sticky заголовки таблиц для мобильных */
+@media (max-width: 768px) {
+    .table-responsive {
+        position: relative;
+    }
+    
+    .table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+}
+
+/* Улучшенные формы для мобильных */
+@media (max-width: 768px) {
+    /* Предотвращение zoom на iOS */
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="password"],
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+    
+    /* Удобные чекбоксы и радио */
+    .form-check-input {
+        width: 1.5em;
+        height: 1.5em;
+        margin-top: 0;
+    }
+    
+    .form-check-label {
+        padding-left: 0.5rem;
+        line-height: 1.5em;
+    }
+    
+    /* Улучшенные input group */
+    .input-group {
+        flex-wrap: nowrap;
+    }
+    
+    .input-group .btn {
+        white-space: nowrap;
+    }
+}
+
+/* Карточный вид для списков на мобильных */
+@media (max-width: 576px) {
+    .mobile-card-view .table-responsive {
+        overflow: visible;
+    }
+    
+    .mobile-card-view table,
+    .mobile-card-view thead,
+    .mobile-card-view tbody,
+    .mobile-card-view th,
+    .mobile-card-view td,
+    .mobile-card-view tr {
+        display: block;
+    }
+    
+    .mobile-card-view thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+    
+    .mobile-card-view tr {
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        background: white;
+        padding: 0.75rem;
+    }
+    
+    .mobile-card-view td {
+        border: none;
+        position: relative;
+        padding-left: 40%;
+        text-align: right;
+    }
+    
+    .mobile-card-view td:before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 35%;
+        padding-right: 10px;
+        white-space: nowrap;
+        content: attr(data-label);
+        font-weight: bold;
+        text-align: left;
+    }
+}
+
+/* Оптимизация производительности для мобильных */
+@media (max-width: 768px) {
+    /* Уменьшение сложности анимаций */
+    * {
+        animation-duration: 0.2s !important;
+        transition-duration: 0.2s !important;
+    }
+    
+    /* Упрощение теней */
+    .card:hover {
+        box-shadow: 0 5px 15px rgba(34, 197, 94, 0.15);
+    }
+}
+
+/* Безопасные зоны для iPhone X и новее */
+@supports (padding: max(0px)) {
+    .navbar,
+    footer,
+    .container {
+        padding-left: max(15px, env(safe-area-inset-left));
+        padding-right: max(15px, env(safe-area-inset-right));
+    }
+    
+    footer {
+        padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+}
+
+/* Ориентация экрана */
+@media (orientation: portrait) {
+    .landscape-only {
+        display: none !important;
+    }
+}
+
+@media (orientation: landscape) {
+    .portrait-only {
+        display: none !important;
+    }
+}
+
+/* Accessibility для мобильных */
+@media (max-width: 768px) {
+    /* Увеличенный фокус для клавиатурной навигации */
+    *:focus-visible {
+        outline: 3px solid var(--primary-color);
+        outline-offset: 2px;
+    }
+    
+    /* Читаемый текст */
+    body {
+        line-height: 1.6;
+    }
+    
+    p, li {
+        line-height: 1.7;
+    }
+}
+

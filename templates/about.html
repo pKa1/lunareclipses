@@ -1,0 +1,276 @@
+{% extends "base.html" %}
+
+{% block title %}О проекте - Расчёт лунных затмений{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold mb-3">
+                <i class="bi bi-info-circle-fill text-warning"></i> О проекте
+            </h1>
+            <p class="lead text-muted">
+                Информация о целях, методологии и источниках исследования
+            </p>
+        </div>
+    </div>
+
+    <!-- Цели проекта -->
+    <div class="row mb-4">
+        <div class="col-lg-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-bullseye"></i> Цели проекта</h5>
+                </div>
+                <div class="card-body">
+                    <ol class="mb-0">
+                        <li class="mb-2">
+                            <strong>Проверка возможности установления точных дат</strong> об астрономических событиях, 
+                            изложенных в русских летописях (лунных затмений).
+                        </li>
+                        <li class="mb-2">
+                            <strong>Проверка возможности предсказания лунных затмений</strong> с помощью Антикитерского механизма, 
+                            в котором для этого был применен экселигмос.
+                        </li>
+                        <li class="mb-2">
+                            <strong>Составление таблиц соответствия</strong> лунных затмений циклам сароса.
+                        </li>
+                        <li>
+                            <strong>Разработка инструментов проверки</strong> достоверности астрономических событий, 
+                            содержащихся в летописях.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Методология -->
+    <div class="row mb-4">
+        <div class="col-lg-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-gear-fill"></i> Методология</h5>
+                </div>
+                <div class="card-body">
+                    <h6>Экселигмос (греч. «поворот колеса»)</h6>
+                    <p>
+                        Астрономический период, равный <strong>тройному саросу</strong> или <strong>19756 суткам</strong> 
+                        (54 тропических года и 33 дня).
+                    </p>
+                    
+                    <h6 class="mt-4">Ключевые характеристики</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul>
+                                <li>Синодических месяцев: <strong>669</strong></li>
+                                <li>Драконических месяцев: <strong>726</strong></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul>
+                                <li>Аномалистических месяцев: <strong>717</strong></li>
+                                <li>Суток: <strong>19756</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info mt-3">
+                        <i class="bi bi-lightbulb-fill"></i>
+                        <strong>Важно:</strong> В отличие от сароса (18,03 тропических года), экселигмос содержит 
+                        не только приблизительно целое число месяцев разных типов, но и приблизительно целое количество суток. 
+                        Поэтому через экселигмос можно наблюдать затмения в одной и той же местности, в одних и тех же условиях.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Проблематика -->
+    <div class="row mb-4">
+        <div class="col-lg-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0"><i class="bi bi-exclamation-triangle-fill"></i> Проблематика летописей</h5>
+                </div>
+                <div class="card-body">
+                    <p>
+                        Русские летописи велись в центрах различных княжеств. В каждом княжестве использовался 
+                        <strong>свой календарь</strong>:
+                    </p>
+                    <ul>
+                        <li>Обычно в Древней Руси отчёт года начинался в <strong>марте</strong></li>
+                        <li>С появлением православия применялся византийский календарь (начало года — <strong>сентябрь</strong>)</li>
+                        <li>Летоисчисление велось от <strong>«Сотворения мира»</strong></li>
+                    </ul>
+                    
+                    <h6 class="mt-3">Эры от Сотворения мира</h6>
+                    <ul>
+                        <li><strong>Антиохийская эра:</strong> точка отсчёта — 5500 год до н.э. (пятница)</li>
+                        <li><strong>Византийская эра (мартовский стиль):</strong> пятница 1 марта 5508 года до н.э.</li>
+                        <li><strong>Византийская эра (сентябрьский стиль):</strong> суббота 1 сентября 5509 года до н.э.</li>
+                    </ul>
+                    
+                    <div class="alert alert-danger mt-3">
+                        <i class="bi bi-exclamation-octagon-fill"></i>
+                        Историки насчитывают около <strong>200 различных эр</strong> от Сотворения мира. 
+                        Всё это вносило путаницу в летописание, к которой добавлялись <strong>ошибки хронографов, 
+                        летописцев и переписчиков</strong>.
+                    </div>
+                    
+                    <p class="mb-0">
+                        Используя содержащийся в летописях ценный материал об астрономических явлениях, можно с большой 
+                        точностью установить, когда произошло затмение, и таким образом определить, какой календарь 
+                        использовал тот или другой летописец.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Источники -->
+    <div class="row mb-4">
+        <div class="col-lg-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-book-fill"></i> Использованные источники</h5>
+                </div>
+                <div class="card-body">
+                    <ol>
+                        <li class="mb-2">
+                            <strong>Полное собрание русских летописей (ПСРЛ)</strong>
+                            <ul class="mt-1">
+                                <li>Лаврентьевская летопись</li>
+                                <li>Никоновская летопись</li>
+                                <li>Ипатьевская летопись</li>
+                                <li>Воскресенская летопись</li>
+                                <li>Суздальская летопись</li>
+                                <li>Симеоновская летопись</li>
+                            </ul>
+                        </li>
+                        <li class="mb-2">
+                            <strong>Д.О. Святский</strong> — «Астрономия Древней Руси»
+                        </li>
+                        <li>
+                            <strong>Тони Фрит</strong> — «Великое чудо древнего мира», 
+                            журнал «В мире науки» от 3 марта 2022 года
+                            <br>
+                            <small class="text-muted">
+                                (Раздел «Археология», член Антикитерской исследовательской группы 
+                                Университетского колледжа Лондона)
+                            </small>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Результаты -->
+    <div class="row mb-4">
+        <div class="col-lg-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-check2-all"></i> Достигнутые результаты</h5>
+                </div>
+                <div class="card-body">
+                    <h6>Что было сделано:</h6>
+                    <ul>
+                        <li>✅ Разработана программа расчёта дат затмений через экселигмос</li>
+                        <li>✅ Программа протестирована и работает корректно</li>
+                        <li>✅ Установлены соответствия между 7 древними и современными затмениями</li>
+                        <li>✅ Создано веб-приложение для удобной работы с данными</li>
+                        <li>⏳ Продолжается работа по занесению данных в таблицы</li>
+                    </ul>
+                    
+                    <h6 class="mt-4">Подтверждённые затмения:</h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Дата (летопись)</th>
+                                    <th>Летопись</th>
+                                    <th>Периодов</th>
+                                    <th>Современное повторение</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>24.03.1122</td>
+                                    <td>Лаврентьевская</td>
+                                    <td><span class="badge bg-primary">16</span></td>
+                                    <td>07.10.1987</td>
+                                </tr>
+                                <tr>
+                                    <td>12.02.1161</td>
+                                    <td>Ипатьевская</td>
+                                    <td><span class="badge bg-primary">15</span></td>
+                                    <td>26.07.1972</td>
+                                </tr>
+                                <tr>
+                                    <td>07.08.1161</td>
+                                    <td>Ипатьевская</td>
+                                    <td><span class="badge bg-primary">15</span></td>
+                                    <td>18.01.1973</td>
+                                </tr>
+                                <tr>
+                                    <td>22.12.1200</td>
+                                    <td>Лаврентьевская</td>
+                                    <td><span class="badge bg-primary">15</span></td>
+                                    <td>04.06.2012</td>
+                                </tr>
+                                <tr>
+                                    <td>03.02.1208</td>
+                                    <td>Лаврентьевская</td>
+                                    <td><span class="badge bg-primary">15</span></td>
+                                    <td>17.07.2019</td>
+                                </tr>
+                                <tr>
+                                    <td>07.06.1248</td>
+                                    <td>Никоновская</td>
+                                    <td><span class="badge bg-primary">14</span></td>
+                                    <td>17.10.2005</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Технологический стек -->
+    <div class="row mb-4">
+        <div class="col-lg-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="bi bi-code-slash"></i> Технологии проекта</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Backend</h6>
+                            <ul>
+                                <li>Python 3.x</li>
+                                <li>Flask (веб-фреймворк)</li>
+                                <li>OpenPyXL (работа с Excel)</li>
+                                <li>Python-dateutil (работа с датами)</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Frontend</h6>
+                            <ul>
+                                <li>HTML5, CSS3</li>
+                                <li>Bootstrap 5</li>
+                                <li>jQuery</li>
+                                <li>Chart.js (визуализация)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

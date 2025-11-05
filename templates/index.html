@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Расчёт лунных затмений{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Герой-секция -->
+    <div class="hero-section text-center py-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="display-3 fw-bold mb-4">
+                    <i class="bi bi-moon-stars-fill text-success"></i>
+                    Экселигмос
+                </h1>
+                <p class="lead mb-4">
+                    Расчёт лунных затмений по древнерусским летописям
+                </p>
+                <p class="text-muted mb-5">
+                    Используем метод экселигмоса для проверки достоверности астрономических событий, описанных в русских летописях
+                </p>
+                <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                    <a href="/calculator" class="btn btn-primary btn-lg px-4">
+                        <i class="bi bi-calculator"></i> Начать расчёт
+                    </a>
+                    <a href="/instructions" class="btn btn-outline-success btn-lg px-4">
+                        <i class="bi bi-book"></i> Инструкция
+                    </a>
+                    <a href="/about" class="btn btn-outline-secondary btn-lg px-4">
+                        <i class="bi bi-info-circle"></i> О проекте
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Что такое экселигмос -->
+    <div class="row mb-5">
+        <div class="col-lg-12">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h3 class="card-title mb-3">
+                        <i class="bi bi-book text-primary"></i> Что такое экселигмос?
+                    </h3>
+                    <p class="card-text">
+                        <strong>Экселигмос</strong> (греч. «поворот колеса») — это астрономический период, равный <strong>54 тропическим годам и 33 дням</strong> (19756 суток). 
+                        По прошествии этого периода затмения Луны и Солнца повторяются при одних и тех же условиях.
+                    </p>
+                    <p class="card-text">
+                        В отличие от <strong>сароса</strong> (18,03 тропических года), экселигмос содержит приблизительно целое число:
+                    </p>
+                    <ul>
+                        <li>Синодических месяцев: <strong>669</strong></li>
+                        <li>Драконических месяцев: <strong>726</strong></li>
+                        <li>Аномалистических месяцев: <strong>717</strong></li>
+                        <li>Суток: <strong>19756</strong></li>
+                    </ul>
+                    <p class="card-text">
+                        Благодаря этому через экселигмос можно наблюдать затмения в одной и той же местности, в одних и тех же условиях.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Функции системы -->
+    <div class="row mb-5">
+        <div class="col-12 text-center mb-4">
+            <h2 class="fw-bold">Возможности системы</h2>
+            <p class="text-muted">Что вы можете сделать с помощью этого приложения</p>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <!-- Карточка 1: Калькулятор -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 shadow-sm hover-card">
+                <div class="card-body text-center">
+                    <div class="feature-icon bg-primary bg-gradient text-white rounded-circle mb-3 mx-auto">
+                        <i class="bi bi-calculator-fill"></i>
+                    </div>
+                    <h5 class="card-title">Калькулятор затмений</h5>
+                    <p class="card-text text-muted">
+                        Рассчитайте даты повторения лунных затмений через период экселигмоса
+                    </p>
+                    <a href="/calculator" class="btn btn-sm btn-outline-primary">
+                        Открыть <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка 2: Проверка -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 shadow-sm hover-card">
+                <div class="card-body text-center">
+                    <div class="feature-icon bg-success bg-gradient text-white rounded-circle mb-3 mx-auto">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                    <h5 class="card-title">Проверка достоверности</h5>
+                    <p class="card-text text-muted">
+                        Проверьте достоверность дат затмений из древнерусских летописей
+                    </p>
+                    <a href="/verify" class="btn btn-sm btn-outline-success">
+                        Открыть <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка 3: База данных -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 shadow-sm hover-card">
+                <div class="card-body text-center">
+                    <div class="feature-icon bg-info bg-gradient text-white rounded-circle mb-3 mx-auto">
+                        <i class="bi bi-database-fill"></i>
+                    </div>
+                    <h5 class="card-title">База данных</h5>
+                    <p class="card-text text-muted">
+                        Просмотрите полный каталог затмений из русских летописей
+                    </p>
+                    <a href="/database" class="btn btn-sm btn-outline-info">
+                        Открыть <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка 4: О проекте -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 shadow-sm hover-card">
+                <div class="card-body text-center">
+                    <div class="feature-icon bg-warning bg-gradient text-white rounded-circle mb-3 mx-auto">
+                        <i class="bi bi-info-circle-fill"></i>
+                    </div>
+                    <h5 class="card-title">О проекте</h5>
+                    <p class="card-text text-muted">
+                        Узнайте больше о целях и методологии исследования
+                    </p>
+                    <a href="/about" class="btn btn-sm btn-outline-warning">
+                        Открыть <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Примеры затмений -->
+    <div class="row mb-5">
+        <div class="col-12 text-center mb-4">
+            <h2 class="fw-bold">Примеры затмений из летописей</h2>
+            <p class="text-muted">Успешно подтверждённые астрономические события</p>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">24 марта 1122 года</h6>
+                    <p class="card-text small mb-2">
+                        <strong>Лаврентьевская летопись:</strong> "Бысть знаменье в солнци, месяца марта в 10 день; и в луне бысть знаменье того же месяца в 24 день"
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="badge bg-primary">16 периодов</span>
+                        <small class="text-muted">→ 7 октября 1987</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">3 февраля 1208 года</h6>
+                    <p class="card-text small mb-2">
+                        <strong>Лаврентьевская летопись:</strong> "тое же зимы бысть знаменье в луне: бысть помрачена вся"
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="badge bg-primary">15 периодов</span>
+                        <small class="text-muted">→ 17 июля 2019</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">7 июня 1248 года</h6>
+                    <p class="card-text small mb-2">
+                        <strong>Никоновская летопись:</strong> "бысть знаменье в луне: бысть кровава вся и погибе"
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="badge bg-primary">14 периодов</span>
+                        <small class="text-muted">→ 17 октября 2005</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
